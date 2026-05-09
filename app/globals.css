@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-dm-sans: 'DM Sans', system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FDF8F3;
+  color: #1A1A2E;
+  font-family: var(--font-dm-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: var(--font-playfair);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-navy text-cream-50 px-7 py-4 rounded-full font-sans font-medium text-base transition-all duration-200 hover:bg-navy-600 hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border-2 border-navy text-navy px-7 py-4 rounded-full font-sans font-medium text-base transition-all duration-200 hover:bg-navy hover:text-cream-50 hover:-translate-y-0.5;
+  }
+
+  .btn-terra {
+    @apply inline-flex items-center gap-2 bg-terra text-white px-7 py-4 rounded-full font-sans font-medium text-base transition-all duration-200 hover:bg-terra-dark hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  .section-tag {
+    @apply inline-block text-xs font-sans font-semibold tracking-widest uppercase text-terra bg-terra/10 px-4 py-1.5 rounded-full mb-6;
+  }
+
+  .card-warm {
+    @apply bg-warm-100 rounded-4xl p-8;
+  }
+
+  .prose-logia h3 {
+    @apply font-serif text-2xl font-bold text-navy mb-3;
+  }
+
+  .prose-logia p {
+    @apply text-[#4A4A5A] leading-relaxed;
+  }
+}
+
+/* Smooth scroll offset for anchor links */
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Custom selection color */
+::selection {
+  background: #223865;
+  color: #FDF8F3;
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FDF8F3;
+}
+::-webkit-scrollbar-thumb {
+  background: #D5DCF0;
+  border-radius: 3px;
+}
